@@ -1,0 +1,342 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "64767e4"
+  },
+  "schemaVersion": 19,
+  "id": "retrieve-incident-products-0dk6n75",
+  "components": [
+    {
+      "text": "### Visitor Registration Form",
+      "id": "Heading_title",
+      "type": "text",
+      "layout": {
+        "row": "row_1",
+        "col": 16
+      }
+    },
+    {
+      "text": "##### Visitor Information",
+      "id": "Subheading_visitor",
+      "type": "text",
+      "layout": {
+        "row": "row_2",
+        "col": 16
+      }
+    },
+    {
+      "label": "Full Name",
+      "id": "Visitor_name",
+      "key": "visitorName",
+      "type": "textfield",
+      "validate": {
+        "required": true,
+        "maxLength": "100"
+      },
+      "layout": {
+        "row": "row_3",
+        "col": 8
+      }
+    },
+    {
+      "label": "Company/Organization Name",
+      "id": "Visitor_company",
+      "key": "visitorCompany",
+      "type": "textfield",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "row_3",
+        "col": 8,
+        "columns": 9
+      }
+    },
+    {
+      "label": "Contact Phone Number",
+      "id": "Visitor_phone",
+      "key": "visitorPhone",
+      "type": "textfield",
+      "layout": {
+        "row": "row_4",
+        "col": 8
+      }
+    },
+    {
+      "label": "Email Address",
+      "id": "Visitor_email",
+      "key": "visitorEmail",
+      "type": "textfield",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "row_4",
+        "col": 8
+      }
+    },
+    {
+      "text": "##### Host Information",
+      "id": "Subheading_host",
+      "type": "text",
+      "layout": {
+        "row": "row_5",
+        "col": 16
+      }
+    },
+    {
+      "label": "Host Name (Person being visited)",
+      "id": "Host_name",
+      "key": "hostName",
+      "type": "textfield",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "row_6",
+        "col": 8,
+        "columns": 11
+      }
+    },
+    {
+      "label": "Host Department/Team",
+      "id": "Host_department",
+      "key": "hostDepartment",
+      "type": "textfield",
+      "layout": {
+        "row": "row_6",
+        "col": 8
+      }
+    },
+    {
+      "text": "##### Visit Details",
+      "id": "Subheading_visit",
+      "type": "text",
+      "layout": {
+        "row": "row_7",
+        "col": 16
+      }
+    },
+    {
+      "subtype": "date",
+      "id": "Visit_date",
+      "key": "visitDate",
+      "type": "datetime",
+      "dateLabel": "Date of Visit",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "row_8",
+        "col": 16
+      }
+    },
+    {
+      "subtype": "time",
+      "id": "Arrival_time",
+      "key": "arrivalTime",
+      "type": "datetime",
+      "timeLabel": "Arrival Time (Time In)",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "row_9",
+        "col": 16
+      },
+      "timeInterval": 15
+    },
+    {
+      "subtype": "time",
+      "id": "Departure_time",
+      "key": "departureTime",
+      "type": "datetime",
+      "timeLabel": "Departure Time (Time Out)",
+      "layout": {
+        "row": "row_10",
+        "col": 16,
+        "columns": 10
+      },
+      "timeInterval": 15
+    },
+    {
+      "label": "Purpose of Visit",
+      "values": [
+        {
+          "label": "Meeting",
+          "value": "meeting"
+        },
+        {
+          "label": "Interview",
+          "value": "interview"
+        },
+        {
+          "label": "Maintenance",
+          "value": "maintenance"
+        },
+        {
+          "label": "Delivery",
+          "value": "delivery"
+        }
+      ],
+      "id": "Purpose_of_visit",
+      "key": "purposeOfVisit",
+      "type": "select",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "row_11",
+        "col": 16
+      }
+    },
+    {
+      "text": "##### Logistics & Security",
+      "id": "Subheading_security",
+      "type": "text",
+      "layout": {
+        "row": "row_12",
+        "col": 16
+      }
+    },
+    {
+      "label": "Vehicle Registration Mark (VRM / License Plate)",
+      "id": "Vrm_plate",
+      "key": "vrmPlate",
+      "type": "textfield",
+      "layout": {
+        "row": "row_13",
+        "col": 8
+      }
+    },
+    {
+      "label": "Visitor Badge Number Assigned",
+      "id": "Badge_number",
+      "key": "badgeNumber",
+      "type": "number",
+      "layout": {
+        "row": "row_13",
+        "col": 8
+      }
+    },
+    {
+      "label": "Wi-Fi Access Required",
+      "values": [
+        {
+          "label": "Yes",
+          "value": "yes"
+        },
+        {
+          "label": "No",
+          "value": "no"
+        }
+      ],
+      "id": "Wifi_required",
+      "key": "wifiRequired",
+      "type": "select",
+      "layout": {
+        "row": "row_14",
+        "col": 16
+      }
+    },
+    {
+      "label": "Accessibility or Special Assistance Requirements",
+      "id": "Accessibility_needs",
+      "key": "accessibilityNeeds",
+      "type": "textarea",
+      "layout": {
+        "row": "row_15",
+        "col": 16
+      }
+    },
+    {
+      "text": "##### Compliance & Legal",
+      "id": "Subheading_compliance",
+      "type": "text",
+      "layout": {
+        "row": "row_16",
+        "col": 16
+      }
+    },
+    {
+      "label": "Acknowledgment of Fire Evacuation & Health & Safety Procedures",
+      "id": "Fire_safety_ack",
+      "key": "fireSafetyAck",
+      "type": "checkbox",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "row_17",
+        "col": 16
+      }
+    },
+    {
+      "label": "GDPR Data Privacy Consent (Agreement to temporary data retention for security purposes)",
+      "id": "Gdpr_consent",
+      "key": "gdprConsent",
+      "type": "checkbox",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "row_18",
+        "col": 16
+      }
+    },
+    {
+      "label": "Non-Disclosure Agreement (NDA) Acceptance",
+      "values": [
+        {
+          "label": "Yes",
+          "value": "yes"
+        },
+        {
+          "label": "No",
+          "value": "no"
+        },
+        {
+          "label": "Not Applicable",
+          "value": "na"
+        }
+      ],
+      "id": "Nda_acceptance",
+      "key": "ndaAcceptance",
+      "type": "select",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "row_19",
+        "col": 16
+      }
+    },
+    {
+      "label": "Visitor Signature (Digital Sign-off)",
+      "id": "Visitor_signature",
+      "key": "visitorSignature",
+      "type": "textfield",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "row_20",
+        "col": 16
+      }
+    },
+    {
+      "label": "Submit Registration",
+      "action": "submit",
+      "id": "Submit_btn",
+      "type": "button",
+      "layout": {
+        "row": "row_21",
+        "col": 16
+      }
+    }
+  ],
+  "generated": true,
+  "type": "default"
+}

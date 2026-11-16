@@ -1,0 +1,325 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "1921008"
+  },
+  "schemaVersion": 19,
+  "id": "submit-incident-report-0wc9p8g",
+  "components": [
+    {
+      "label": "General Information",
+      "components": [
+        {
+          "label": "Full name",
+          "type": "textfield",
+          "layout": {
+            "row": "Row_1mpszqm",
+            "columns": 8
+          },
+          "id": "Field_17vs5m6",
+          "key": "textfield_1v8vxq",
+          "readonly": false,
+          "validate": {
+            "minLength": "1",
+            "maxLength": "65"
+          }
+        },
+        {
+          "label": "Email",
+          "type": "textfield",
+          "layout": {
+            "row": "Row_1mpszqm",
+            "columns": 8
+          },
+          "id": "Field_1s83gsl",
+          "key": "textfield_ruhtc",
+          "validate": {
+            "required": true,
+            "validationType": "email"
+          }
+        },
+        {
+          "label": "Phone Number",
+          "type": "textfield",
+          "layout": {
+            "row": "Row_1jbio8q",
+            "columns": null
+          },
+          "id": "Field_1jxaxb7",
+          "key": "textfield_pa5p6",
+          "validate": {
+            "required": true,
+            "validationType": "phone"
+          }
+        }
+      ],
+      "showOutline": true,
+      "type": "group",
+      "layout": {
+        "row": "Row_06dyils",
+        "columns": 16
+      },
+      "id": "Field_1ccvlq4",
+      "verticalAlignment": "start",
+      "properties": { }
+    },
+    {
+      "label": "Incident Report",
+      "components": [
+        {
+          "label": "Food/Drink Involved",
+          "type": "textfield",
+          "layout": {
+            "row": "Row_0i94k53",
+            "columns": null
+          },
+          "id": "Field_00zk1km",
+          "key": "textfield_xlatl9",
+          "validate": {
+            "required": true,
+            "minLength": "1",
+            "maxLength": "100"
+          }
+        },
+        {
+          "label": "Problem Type:",
+          "values": [
+            {
+              "label": "Safety",
+              "value": "Safety"
+            },
+            {
+              "label": "Quality",
+              "value": "Quality"
+            },
+            {
+              "label": "Regulatory",
+              "value": "Regulatory"
+            },
+            {
+              "label": "Force Majeure",
+              "value": "Force Majeure"
+            },
+            {
+              "label": "Other Reasons",
+              "value": "Other Reasons"
+            }
+          ],
+          "type": "select",
+          "layout": {
+            "row": "Row_0i94k53",
+            "columns": null
+          },
+          "id": "Field_13n8xjf",
+          "key": "select_4rixnu",
+          "validate": {
+            "required": true
+          }
+        },
+        {
+          "label": "Detail of Incident",
+          "type": "textarea",
+          "layout": {
+            "row": "Row_1fmzt0m",
+            "columns": null
+          },
+          "id": "Field_151k4wg",
+          "key": "textarea_akhy5",
+          "validate": {
+            "required": true,
+            "minLength": "1",
+            "maxLength": "3000"
+          }
+        },
+        {
+          "label": "How was the incident detected?",
+          "type": "textfield",
+          "layout": {
+            "row": "Row_1w6lf32",
+            "columns": null
+          },
+          "id": "Field_0d4dgp6",
+          "key": "textfield_louuew",
+          "validate": {
+            "required": true
+          }
+        },
+        {
+          "text": "Where necessary has the retailer/brand owner been informed? Please indicate",
+          "type": "text",
+          "layout": {
+            "row": "Row_07mizdm",
+            "columns": 9
+          },
+          "id": "Field_1bnc518"
+        },
+        {
+          "label": "Yes/No",
+          "values": [
+            {
+              "label": "Yes",
+              "value": "Yes"
+            },
+            {
+              "label": "No",
+              "value": "No"
+            }
+          ],
+          "type": "checklist",
+          "layout": {
+            "row": "Row_07mizdm",
+            "columns": null
+          },
+          "id": "Field_0wmz3vd",
+          "key": "checklist_c90u99",
+          "validate": {
+            "required": true
+          },
+          "properties": { }
+        },
+        {
+          "subtype": "date",
+          "dateLabel": "Best Before Date",
+          "type": "datetime",
+          "layout": {
+            "row": "Row_01rdmcm",
+            "columns": null
+          },
+          "id": "Field_0cy0cdp",
+          "key": "datetime_b306q",
+          "validate": {
+            "required": true
+          }
+        },
+        {
+          "label": "Lot/Batch No.",
+          "type": "textfield",
+          "layout": {
+            "row": "Row_01rdmcm",
+            "columns": null
+          },
+          "id": "Field_0qzv63p",
+          "key": "textfield_7quvv3",
+          "validate": {
+            "required": true
+          }
+        },
+        {
+          "label": "Total Quantity",
+          "type": "textfield",
+          "layout": {
+            "row": "Row_08r4cya",
+            "columns": null
+          },
+          "id": "Field_0yzi0km",
+          "key": "textfield_8oo45p",
+          "validate": {
+            "required": true
+          }
+        },
+        {
+          "label": "Quantity Affected",
+          "type": "number",
+          "layout": {
+            "row": "Row_0742xe2",
+            "columns": null
+          },
+          "id": "Field_1ncep5q",
+          "key": "number_448h9c",
+          "validate": {
+            "required": true
+          }
+        },
+        {
+          "label": "Number of people affected",
+          "type": "number",
+          "layout": {
+            "row": "Row_0742xe2",
+            "columns": null
+          },
+          "id": "Field_0luz8dx",
+          "key": "number_daazpk",
+          "validate": {
+            "required": true
+          }
+        },
+        {
+          "text": "Any reported injuries/illness/fatalities?",
+          "type": "text",
+          "layout": {
+            "row": "Row_1nj2gc3",
+            "columns": null
+          },
+          "id": "Field_1gd0h83"
+        },
+        {
+          "label": "Yes/No",
+          "values": [
+            {
+              "label": "Yes",
+              "value": "Yes"
+            },
+            {
+              "label": "No",
+              "value": "No"
+            }
+          ],
+          "type": "checklist",
+          "layout": {
+            "row": "Row_1nj2gc3",
+            "columns": null
+          },
+          "id": "Field_1red46p",
+          "key": "checklist_zs8o37",
+          "validate": {
+            "required": true
+          }
+        },
+        {
+          "label": "Comments",
+          "type": "textfield",
+          "layout": {
+            "row": "Row_0tc1yrn",
+            "columns": null
+          },
+          "id": "Field_1muvetk",
+          "key": "textfield_nrbtb"
+        }
+      ],
+      "showOutline": true,
+      "type": "group",
+      "layout": {
+        "row": "Row_001nvb4",
+        "columns": null
+      },
+      "id": "Field_0j2d6c9"
+    },
+    {
+      "label": "Photo or Supporting Evidence",
+      "type": "filepicker",
+      "layout": {
+        "row": "Row_1awchgh",
+        "columns": null
+      },
+      "id": "Field_10636lp",
+      "key": "filepicker_p5ly8i",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Submit",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_117sr3m",
+        "columns": null
+      },
+      "id": "Field_1f2mfrm"
+    }
+  ],
+  "generated": true,
+  "type": "default"
+}

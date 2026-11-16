@@ -1,0 +1,126 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "1921008"
+  },
+  "schemaVersion": 19,
+  "id": "Form_1h6ccy0",
+  "components": [
+    {
+      "text": "### Approve Incident Closure",
+      "id": "Heading_Title",
+      "type": "text",
+      "layout": {
+        "row": "Row_Heading",
+        "col": 16
+      }
+    },
+    {
+      "text": "Review the food safety incident details below and provide your authorization decision.",
+      "id": "Paragraph_Description",
+      "type": "text",
+      "layout": {
+        "row": "Row_Paragraph",
+        "col": 16
+      }
+    },
+    {
+      "label": "Incident ID",
+      "id": "Field_incidentId",
+      "key": "incidentId",
+      "type": "textfield",
+      "readonly": true,
+      "disabled": true,
+      "layout": {
+        "row": "Row_Details",
+        "col": 5
+      }
+    },
+    {
+      "label": "Affected Product ID",
+      "id": "Field_productId",
+      "key": "productId",
+      "type": "textfield",
+      "readonly": true,
+      "disabled": true,
+      "layout": {
+        "row": "Row_Details",
+        "col": 5
+      }
+    },
+    {
+      "label": "Total Affected Customers",
+      "id": "Field_totalAffectedCustomers",
+      "key": "totalAffectedCustomers",
+      "type": "number",
+      "readonly": true,
+      "disabled": true,
+      "layout": {
+        "row": "Row_Details",
+        "col": 6
+      }
+    },
+    {
+      "label": "Notification Summary",
+      "id": "Field_notificationSummary",
+      "key": "notificationSummary",
+      "type": "textarea",
+      "readonly": true,
+      "disabled": true,
+      "layout": {
+        "row": "Row_Summary",
+        "col": 16
+      }
+    },
+    {
+      "label": "Closure Decision",
+      "values": [
+        {
+          "label": "Approve Closure",
+          "value": "approve"
+        },
+        {
+          "label": "Request Further Action",
+          "value": "requestFurtherAction"
+        }
+      ],
+      "id": "Field_closureDecision",
+      "key": "closureDecision",
+      "type": "select",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_Decision",
+        "col": 16
+      }
+    },
+    {
+      "label": "Decision Reason",
+      "id": "Field_decisionReason",
+      "key": "decisionReason",
+      "type": "textarea",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_Reason",
+        "col": 16
+      }
+    },
+    {
+      "label": "Additional Actions Required",
+      "id": "Field_additionalActions",
+      "key": "additionalActions",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_Actions",
+        "col": 16
+      }
+    }
+  ],
+  "generated": true,
+  "type": "default"
+}
