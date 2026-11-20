@@ -6,37 +6,37 @@
     "version": "19abde7"
   },
   "schemaVersion": 18,
-  "id": "notification-outcome-review",
+  "id": "incident-closure-approval",
   "components": [
     {
       "type": "text",
-      "id": "Field_a1",
+      "id": "Field_b1",
       "layout": {
-        "row": "Row_a1",
+        "row": "Row_b1",
         "columns": null
       },
-      "text": "## Review notification outcomes\nConfirm whether every required follow-up action has been completed."
+      "text": "## Approve incident closure\nApprove closing this safety incident."
     },
     {
-      "label": "All required actions completed",
+      "label": "I approve closing this incident",
       "type": "checkbox",
-      "id": "Field_a2",
+      "id": "Field_b2",
       "layout": {
-        "row": "Row_a2",
+        "row": "Row_b2",
         "columns": null
       },
-      "key": "allActionsCompleted",
+      "key": "closureApproved",
       "defaultValue": false
     },
     {
-      "label": "Review notes",
+      "label": "Comments",
       "type": "textarea",
-      "id": "Field_a3",
+      "id": "Field_b3",
       "layout": {
-        "row": "Row_a3",
+        "row": "Row_b3",
         "columns": null
       },
-      "key": "reviewNotes"
+      "key": "closureComments"
     }
   ],
   "type": "default"
