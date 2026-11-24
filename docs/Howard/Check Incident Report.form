@@ -1,0 +1,383 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "ffa1f04"
+  },
+  "schemaVersion": 19,
+  "id": "check-incident-report",
+  "components": [
+    {
+      "label": "General Information",
+      "components": [
+        {
+          "label": "Full name",
+          "type": "textfield",
+          "layout": {
+            "row": "Row_1mpszqm",
+            "columns": 8
+          },
+          "id": "Field_17vs5m6",
+          "key": "reporterName",
+          "readonly": true,
+          "validate": {
+            "minLength": "1",
+            "maxLength": "65",
+            "required": true
+          }
+        },
+        {
+          "label": "Email",
+          "type": "textfield",
+          "layout": {
+            "row": "Row_1mpszqm",
+            "columns": 8
+          },
+          "id": "Field_1s83gsl",
+          "key": "reporterEmail",
+          "validate": {
+            "required": true,
+            "validationType": "email"
+          },
+          "readonly": true
+        },
+        {
+          "label": "Phone Number",
+          "type": "textfield",
+          "layout": {
+            "row": "Row_1jbio8q",
+            "columns": null
+          },
+          "id": "Field_1jxaxb7",
+          "key": "reporterPhone",
+          "validate": {
+            "required": true,
+            "validationType": "phone"
+          },
+          "readonly": true
+        }
+      ],
+      "showOutline": true,
+      "type": "group",
+      "layout": {
+        "row": "Row_06dyils",
+        "columns": 16
+      },
+      "id": "Field_1ccvlq4",
+      "verticalAlignment": "start",
+      "properties": { }
+    },
+    {
+      "label": "Incident Report",
+      "components": [
+        {
+          "label": "Food/Drink Involved",
+          "type": "textfield",
+          "layout": {
+            "row": "Row_0i94k53",
+            "columns": null
+          },
+          "id": "Field_00zk1km",
+          "key": "productName",
+          "validate": {
+            "required": true,
+            "minLength": "1",
+            "maxLength": "100"
+          },
+          "readonly": true
+        },
+        {
+          "label": "Problem Type:",
+          "values": [
+            {
+              "label": "Safety",
+              "value": "Safety"
+            },
+            {
+              "label": "Quality",
+              "value": "Quality"
+            },
+            {
+              "label": "Regulatory",
+              "value": "Regulatory"
+            },
+            {
+              "label": "Force Majeure",
+              "value": "Force Majeure"
+            },
+            {
+              "label": "Other Reasons",
+              "value": "Other Reasons"
+            }
+          ],
+          "type": "select",
+          "layout": {
+            "row": "Row_0i94k53",
+            "columns": null
+          },
+          "id": "Field_13n8xjf",
+          "key": "problemType",
+          "validate": {
+            "required": true
+          },
+          "readonly": true
+        },
+        {
+          "label": "Detail of Incident",
+          "type": "textarea",
+          "layout": {
+            "row": "Row_1fmzt0m",
+            "columns": null
+          },
+          "id": "Field_151k4wg",
+          "key": "incidentDescription",
+          "validate": {
+            "required": true,
+            "minLength": "1",
+            "maxLength": "3000"
+          },
+          "readonly": true
+        },
+        {
+          "label": "How was the incident detected?",
+          "type": "textfield",
+          "layout": {
+            "row": "Row_1w6lf32",
+            "columns": null
+          },
+          "id": "Field_0d4dgp6",
+          "key": "detectionMethod",
+          "validate": {
+            "required": true
+          },
+          "readonly": true
+        },
+        {
+          "text": "Where necessary has the retailer/brand owner been informed? Please indicate",
+          "type": "text",
+          "layout": {
+            "row": "Row_07mizdm",
+            "columns": 9
+          },
+          "id": "Field_1bnc518"
+        },
+        {
+          "label": "Retailer/brand owner informed?",
+          "values": [
+            {
+              "label": "yes",
+              "value": "yes"
+            },
+            {
+              "label": "no",
+              "value": "no"
+            }
+          ],
+          "type": "radio",
+          "layout": {
+            "row": "Row_07mizdm",
+            "columns": null
+          },
+          "id": "Field_04i91ju",
+          "key": "retailerInformed",
+          "validate": {
+            "required": true
+          },
+          "readonly": true
+        },
+        {
+          "subtype": "date",
+          "dateLabel": "Best Before Date",
+          "type": "datetime",
+          "layout": {
+            "row": "Row_01rdmcm",
+            "columns": null
+          },
+          "id": "Field_0cy0cdp",
+          "key": "bestBeforeDate",
+          "validate": {
+            "required": true
+          },
+          "readonly": true
+        },
+        {
+          "label": "Lot/Batch No.",
+          "type": "textfield",
+          "layout": {
+            "row": "Row_01rdmcm",
+            "columns": null
+          },
+          "id": "Field_0qzv63p",
+          "key": "batchNumber",
+          "validate": {
+            "required": true
+          },
+          "readonly": true
+        },
+        {
+          "label": "Total Quantity",
+          "type": "number",
+          "layout": {
+            "row": "Row_1580kxy",
+            "columns": null
+          },
+          "id": "Field_0d11eed",
+          "key": "totalQuantity",
+          "validate": {
+            "required": true,
+            "min": "1"
+          },
+          "readonly": true
+        },
+        {
+          "label": "Quantity Affected",
+          "type": "number",
+          "layout": {
+            "row": "Row_0742xe2",
+            "columns": null
+          },
+          "id": "Field_1ncep5q",
+          "key": "affectedQuantity",
+          "validate": {
+            "required": true,
+            "min": "0"
+          },
+          "readonly": true
+        },
+        {
+          "label": "Number of people affected",
+          "type": "number",
+          "layout": {
+            "row": "Row_0742xe2",
+            "columns": null
+          },
+          "id": "Field_0luz8dx",
+          "key": "affectedPeopleCount",
+          "validate": {
+            "required": true,
+            "min": "0"
+          },
+          "readonly": true
+        },
+        {
+          "text": "Any reported injuries/illness/fatalities?",
+          "type": "text",
+          "layout": {
+            "row": "Row_1nj2gc3",
+            "columns": null
+          },
+          "id": "Field_1gd0h83"
+        },
+        {
+          "label": "Any reported injuries/illness/fatalities?",
+          "values": [
+            {
+              "label": "yes",
+              "value": "yes"
+            },
+            {
+              "label": "no",
+              "value": "no"
+            }
+          ],
+          "type": "radio",
+          "layout": {
+            "row": "Row_1nj2gc3",
+            "columns": null
+          },
+          "id": "Field_0ifhwmm",
+          "key": "harmReported",
+          "validate": {
+            "required": true
+          },
+          "readonly": true
+        },
+        {
+          "label": "Comments",
+          "type": "textfield",
+          "layout": {
+            "row": "Row_0tc1yrn",
+            "columns": null
+          },
+          "id": "Field_1muvetk",
+          "key": "additionalComments",
+          "readonly": true
+        }
+      ],
+      "showOutline": true,
+      "type": "group",
+      "layout": {
+        "row": "Row_001nvb4",
+        "columns": null
+      },
+      "id": "Field_0j2d6c9"
+    },
+    {
+      "label": "Photo or Supporting Evidence",
+      "type": "filepicker",
+      "layout": {
+        "row": "Row_1awchgh",
+        "columns": null
+      },
+      "id": "Field_10636lp",
+      "key": "supportingEvidence",
+      "validate": {
+        "required": false
+      },
+      "readonly": true
+    },
+    {
+      "label": "Review decision",
+      "values": [
+        {
+          "label": "Information is complete",
+          "value": "clear"
+        },
+        {
+          "label": "More information required",
+          "value": "clarification"
+        }
+      ],
+      "type": "radio",
+      "layout": {
+        "row": "Row_1j2t2d5",
+        "columns": null
+      },
+      "id": "Field_1weoc73",
+      "key": "reviewDecision",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Clarification requested",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_03al8be",
+        "columns": null
+      },
+      "id": "Field_1tva1zk",
+      "key": "clarificationReason",
+      "description": "Explain what information the reporter needs to correct or provide.",
+      "conditional": {
+        "hide": "=if reviewDecision = \"clarification\" then false else true"
+      },
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Submit",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_117sr3m",
+        "columns": null
+      },
+      "id": "Field_1f2mfrm"
+    }
+  ],
+  "generated": true,
+  "type": "default"
+}

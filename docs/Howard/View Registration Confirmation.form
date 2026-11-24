@@ -1,0 +1,45 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "ffa1f04"
+  },
+  "schemaVersion": 19,
+  "id": "view-registration-confirmation",
+  "components": [
+    {
+      "label": "Registration reference number",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1jj8e0a",
+        "columns": null
+      },
+      "id": "Field_1esfddv",
+      "key": "referenceNumber",
+      "readonly": false
+    },
+    {
+      "label": "Food/Drink Involved",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1m4r3f5",
+        "columns": null
+      },
+      "id": "Field_1ufcvfe",
+      "key": "productName",
+      "readonly": true
+    },
+    {
+      "label": "Acknowledge",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_1aefnfm",
+        "columns": null
+      },
+      "id": "Field_1g90mhi"
+    }
+  ],
+  "type": "default"
+}

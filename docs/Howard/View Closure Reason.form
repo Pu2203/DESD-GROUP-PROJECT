@@ -1,0 +1,34 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "ffa1f04"
+  },
+  "schemaVersion": 19,
+  "id": "view-closure-reason",
+  "components": [
+    {
+      "label": "Reason for closing the report",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_03xwmsg",
+        "columns": null
+      },
+      "id": "Field_1qnyknk",
+      "key": "closureReason",
+      "readonly": true
+    },
+    {
+      "label": "Acknowledge",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_0x5om4s",
+        "columns": null
+      },
+      "id": "Field_16jk382"
+    }
+  ],
+  "type": "default"
+}

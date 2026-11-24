@@ -3,7 +3,7 @@
   "executionPlatformVersion": "8.10.0",
   "exporter": {
     "name": "Camunda Web Modeler",
-    "version": "1921008"
+    "version": "ffa1f04"
   },
   "schemaVersion": 19,
   "id": "submit-incident-report-0wc9p8g",
@@ -19,11 +19,12 @@
             "columns": 8
           },
           "id": "Field_17vs5m6",
-          "key": "textfield_1v8vxq",
+          "key": "reporterName",
           "readonly": false,
           "validate": {
             "minLength": "1",
-            "maxLength": "65"
+            "maxLength": "65",
+            "required": true
           }
         },
         {
@@ -34,7 +35,7 @@
             "columns": 8
           },
           "id": "Field_1s83gsl",
-          "key": "textfield_ruhtc",
+          "key": "reporterEmail",
           "validate": {
             "required": true,
             "validationType": "email"
@@ -48,7 +49,7 @@
             "columns": null
           },
           "id": "Field_1jxaxb7",
-          "key": "textfield_pa5p6",
+          "key": "reporterPhone",
           "validate": {
             "required": true,
             "validationType": "phone"
@@ -76,7 +77,7 @@
             "columns": null
           },
           "id": "Field_00zk1km",
-          "key": "textfield_xlatl9",
+          "key": "productName",
           "validate": {
             "required": true,
             "minLength": "1",
@@ -113,7 +114,7 @@
             "columns": null
           },
           "id": "Field_13n8xjf",
-          "key": "select_4rixnu",
+          "key": "problemType",
           "validate": {
             "required": true
           }
@@ -126,7 +127,7 @@
             "columns": null
           },
           "id": "Field_151k4wg",
-          "key": "textarea_akhy5",
+          "key": "incidentDescription",
           "validate": {
             "required": true,
             "minLength": "1",
@@ -141,7 +142,7 @@
             "columns": null
           },
           "id": "Field_0d4dgp6",
-          "key": "textfield_louuew",
+          "key": "detectionMethod",
           "validate": {
             "required": true
           }
@@ -156,28 +157,27 @@
           "id": "Field_1bnc518"
         },
         {
-          "label": "Yes/No",
+          "label": "Retailer/brand owner informed?",
           "values": [
             {
-              "label": "Yes",
-              "value": "Yes"
+              "label": "yes",
+              "value": "yes"
             },
             {
-              "label": "No",
-              "value": "No"
+              "label": "no",
+              "value": "no"
             }
           ],
-          "type": "checklist",
+          "type": "radio",
           "layout": {
             "row": "Row_07mizdm",
             "columns": null
           },
-          "id": "Field_0wmz3vd",
-          "key": "checklist_c90u99",
+          "id": "Field_04i91ju",
+          "key": "retailerInformed",
           "validate": {
             "required": true
-          },
-          "properties": { }
+          }
         },
         {
           "subtype": "date",
@@ -188,7 +188,7 @@
             "columns": null
           },
           "id": "Field_0cy0cdp",
-          "key": "datetime_b306q",
+          "key": "bestBeforeDate",
           "validate": {
             "required": true
           }
@@ -201,22 +201,23 @@
             "columns": null
           },
           "id": "Field_0qzv63p",
-          "key": "textfield_7quvv3",
+          "key": "batchNumber",
           "validate": {
             "required": true
           }
         },
         {
           "label": "Total Quantity",
-          "type": "textfield",
+          "type": "number",
           "layout": {
-            "row": "Row_08r4cya",
+            "row": "Row_1580kxy",
             "columns": null
           },
-          "id": "Field_0yzi0km",
-          "key": "textfield_8oo45p",
+          "id": "Field_0d11eed",
+          "key": "totalQuantity",
           "validate": {
-            "required": true
+            "required": true,
+            "min": "1"
           }
         },
         {
@@ -227,9 +228,10 @@
             "columns": null
           },
           "id": "Field_1ncep5q",
-          "key": "number_448h9c",
+          "key": "affectedQuantity",
           "validate": {
-            "required": true
+            "required": true,
+            "min": "0"
           }
         },
         {
@@ -240,9 +242,10 @@
             "columns": null
           },
           "id": "Field_0luz8dx",
-          "key": "number_daazpk",
+          "key": "affectedPeopleCount",
           "validate": {
-            "required": true
+            "required": true,
+            "min": "0"
           }
         },
         {
@@ -255,24 +258,24 @@
           "id": "Field_1gd0h83"
         },
         {
-          "label": "Yes/No",
+          "label": "Any reported injuries/illness/fatalities?",
           "values": [
             {
-              "label": "Yes",
-              "value": "Yes"
+              "label": "yes",
+              "value": "yes"
             },
             {
-              "label": "No",
-              "value": "No"
+              "label": "no",
+              "value": "no"
             }
           ],
-          "type": "checklist",
+          "type": "radio",
           "layout": {
             "row": "Row_1nj2gc3",
             "columns": null
           },
-          "id": "Field_1red46p",
-          "key": "checklist_zs8o37",
+          "id": "Field_0ifhwmm",
+          "key": "harmReported",
           "validate": {
             "required": true
           }
@@ -285,7 +288,7 @@
             "columns": null
           },
           "id": "Field_1muvetk",
-          "key": "textfield_nrbtb"
+          "key": "additionalComments"
         }
       ],
       "showOutline": true,
@@ -304,7 +307,7 @@
         "columns": null
       },
       "id": "Field_10636lp",
-      "key": "filepicker_p5ly8i",
+      "key": "supportingEvidence",
       "validate": {
         "required": true
       }

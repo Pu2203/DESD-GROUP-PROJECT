@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Web Modeler" exporterVersion="19abde7" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.9.0">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Web Modeler" exporterVersion="ffa1f04" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.9.0">
   <bpmn:message id="Message_1ackc7p" name="safety-notification-confirmed">
     <bpmn:extensionElements>
       <zeebe:subscription correlationKey="=&#34;safety-notification&#34;" />
@@ -161,12 +161,22 @@
   </bpmn:process>
   <bpmn:process id="Process_019fyok" isExecutable="false">
     <bpmn:receiveTask id="Activity_0rqsezr" name="Receive&#10;Safety notification">
+      <bpmn:incoming>Flow_1kcv75z</bpmn:incoming>
       <bpmn:outgoing>Flow_0cust01</bpmn:outgoing>
     </bpmn:receiveTask>
     <bpmn:sendTask id="Activity_1cf0k2m" name="Send delivery confirmation">
       <bpmn:incoming>Flow_0cust01</bpmn:incoming>
+      <bpmn:outgoing>Flow_0lumjf8</bpmn:outgoing>
     </bpmn:sendTask>
     <bpmn:sequenceFlow id="Flow_0cust01" sourceRef="Activity_0rqsezr" targetRef="Activity_1cf0k2m" />
+    <bpmn:startEvent id="Event_0dm1b55">
+      <bpmn:outgoing>Flow_1kcv75z</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:sequenceFlow id="Flow_1kcv75z" sourceRef="Event_0dm1b55" targetRef="Activity_0rqsezr" />
+    <bpmn:endEvent id="Event_1efjdub">
+      <bpmn:incoming>Flow_0lumjf8</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_0lumjf8" sourceRef="Activity_1cf0k2m" targetRef="Event_1efjdub" />
   </bpmn:process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_1yjm421">
@@ -366,9 +376,23 @@
         <dc:Bounds x="940" y="1380" width="100" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0dm1b55_di" bpmnElement="Event_0dm1b55">
+        <dc:Bounds x="642" y="1402" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1efjdub_di" bpmnElement="Event_1efjdub">
+        <dc:Bounds x="1122" y="1402" width="36" height="36" />
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_0cust01_di" bpmnElement="Flow_0cust01">
         <di:waypoint x="860" y="1420" />
         <di:waypoint x="940" y="1420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1kcv75z_di" bpmnElement="Flow_1kcv75z">
+        <di:waypoint x="678" y="1420" />
+        <di:waypoint x="760" y="1420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0lumjf8_di" bpmnElement="Flow_0lumjf8">
+        <di:waypoint x="1040" y="1420" />
+        <di:waypoint x="1122" y="1420" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1mo0oij_di" bpmnElement="Flow_1mo0oij">
         <di:waypoint x="785" y="190" />

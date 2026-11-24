@@ -1,0 +1,116 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "ffa1f04"
+  },
+  "schemaVersion": 19,
+  "id": "resolve-list-generation-issue",
+  "components": [
+    {
+      "label": "List generation error",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_13689bg",
+        "columns": null
+      },
+      "id": "Field_1v4udpp",
+      "key": "listGenerationError",
+      "readonly": true
+    },
+    {
+      "label": "Resolution action",
+      "values": [
+        {
+          "label": "Retry list generation",
+          "value": "retry"
+        },
+        {
+          "label": "Lists completed manually",
+          "value": "manual"
+        }
+      ],
+      "type": "radio",
+      "layout": {
+        "row": "Row_12gjqzy",
+        "columns": null
+      },
+      "id": "Field_0j2rtvm",
+      "key": "resolutionAction",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Resolution notes",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_0v9nxx2",
+        "columns": null
+      },
+      "id": "Field_197pvc4",
+      "key": "resolutionNotes",
+      "description": "Describe the fix before retrying, or explain how the lists were completed manually.",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Affected customer IDs",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_0xylwm9",
+        "columns": null
+      },
+      "id": "Field_0jjwfrv",
+      "key": "manualCustomerIds",
+      "description": "Enter one customer ID per line. Leave blank if no customers are affected.",
+      "conditional": {
+        "hide": "=if resolutionAction = \"manual\" then false else true"
+      }
+    },
+    {
+      "label": "Relevant provider IDs",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_1oye9hz",
+        "columns": null
+      },
+      "id": "Field_1l56219",
+      "key": "manualProviderIds",
+      "description": "Enter one provider ID per line. Leave blank if no providers are relevant.",
+      "validate": {
+        "required": false
+      },
+      "conditional": {
+        "hide": "=if resolutionAction = \"manual\" then false else true"
+      }
+    },
+    {
+      "label": "Affected item IDs",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_1602azu",
+        "columns": null
+      },
+      "id": "Field_10519gd",
+      "key": "manualItemIds",
+      "description": "Enter one item ID per line. Leave blank if no items are affected.",
+      "conditional": {
+        "hide": "=if resolutionAction = \"manual\" then false else true"
+      }
+    },
+    {
+      "label": "Submit resolution",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_17v3vrx",
+        "columns": null
+      },
+      "id": "Field_104zmel"
+    }
+  ],
+  "type": "default"
+}
