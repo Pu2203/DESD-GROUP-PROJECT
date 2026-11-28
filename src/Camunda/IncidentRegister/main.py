@@ -13,6 +13,7 @@ from workers import (
     send_registration_confirmation,
     request_incident_clarification,
     send_corrected_information,
+    notify_reporter_of_closure,
 )
 
 
@@ -152,6 +153,19 @@ async def main():
         )
 
         print("Correction worker started. Waiting for jobs...")
+        
+        client.create_job_worker(
+            config=WorkerConfig(
+                job_type="incident-notify-closure",
+                worker_name="incident-closure-worker",
+                job_timeout_milliseconds=30_000,
+                max_concurrent_jobs=1,
+            ),
+            callback=notify_reporter_of_closure,
+            execution_strategy="async",
+        )
+
+        print("Closure worker started. Waiting for jobs...")
         
         await client.run_workers()
         

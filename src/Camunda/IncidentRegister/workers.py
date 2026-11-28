@@ -256,3 +256,42 @@ async def send_corrected_information(
     print(f"Corrected information sent: {report_id}")
 
     return {}
+
+async def notify_reporter_of_closure(
+    job: ConnectedJobContext,
+) -> dict:
+    variables = job.variables.to_dict()
+    report_id = variables.get("reportId")
+
+    if not report_id:
+        raise ValueError("Missing reportId.")
+
+    closure_reason = (
+        "The report was closed because corrected information "
+        "was not received before the deadline."
+    )
+
+    message_variables = {
+        "reportId": report_id,
+        "closureReason": closure_reason,
+        "registrationStatus": "CLOSED",
+    }
+
+    await job.client.publish_message(
+        data=MessagePublicationRequest(
+            name="incident-report-closed",
+            correlation_key=report_id,
+            message_id=f"closure-{job.element_instance_key}",
+            time_to_live=3_600_000,
+            variables=MessagePublicationRequestVariables.from_dict(
+                message_variables
+            ),
+        )
+    )
+
+    print(f"Report closure notification sent: {report_id}")
+
+    return {
+        "closureReason": closure_reason,
+        "registrationStatus": "CLOSED",
+    }
