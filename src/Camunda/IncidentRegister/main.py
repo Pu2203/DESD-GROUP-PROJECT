@@ -2,7 +2,16 @@ import asyncio
 
 from camunda_orchestration_sdk import CamundaAsyncClient, WorkerConfig
 
-from workers import validate_submission, send_incident_report, create_incident_report, assign_reference_number
+from workers import (
+    validate_submission, 
+    send_incident_report, 
+    create_incident_report, 
+    assign_reference_number, 
+    generate_affected_customers, 
+    generate_relevant_providers,
+    generate_affected_items,
+    send_registration_confirmation,
+)
 
 
 async def main():
@@ -63,6 +72,58 @@ async def main():
         )
         
         print("Reference worker started. Waiting for jobs...")
+        
+        client.create_job_worker(
+            config=WorkerConfig(
+                job_type="incident-list-customers",
+                worker_name="incident-customer-list-worker",
+                job_timeout_milliseconds=30_000,
+                max_concurrent_jobs=1,
+            ),
+            callback=generate_affected_customers,
+            execution_strategy="async",
+        )
+
+        print("Customer list worker started. Waiting for jobs...")
+        
+        client.create_job_worker(
+            config=WorkerConfig(
+                job_type="incident-list-providers",
+                worker_name="incident-provider-list-worker",
+                job_timeout_milliseconds=30_000,
+                max_concurrent_jobs=1,
+            ),
+            callback=generate_relevant_providers,
+            execution_strategy="async",
+        )
+
+        print("Provider list worker started. Waiting for jobs...")
+        
+        client.create_job_worker(
+            config=WorkerConfig(
+                job_type="incident-list-items",
+                worker_name="incident-item-list-worker",
+                job_timeout_milliseconds=30_000,
+                max_concurrent_jobs=1,
+            ),
+            callback=generate_affected_items,
+            execution_strategy="async",
+        )
+
+        print("Item list worker started. Waiting for jobs...")
+        
+        client.create_job_worker(
+            config=WorkerConfig(
+                job_type="incident-send-confirmation",
+                worker_name="incident-confirmation-worker",
+                job_timeout_milliseconds=30_000,
+                max_concurrent_jobs=1,
+            ),
+            callback=send_registration_confirmation,
+            execution_strategy="async",
+        )
+
+        print("Confirmation worker started. Waiting for jobs...")
         
         await client.run_workers()
         

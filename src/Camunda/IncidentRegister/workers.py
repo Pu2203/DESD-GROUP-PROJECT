@@ -90,3 +90,103 @@ async def assign_reference_number(job: ConnectedJobContext) -> dict:
     return {
         "referenceNumber": reference_number,
     }
+    
+async def generate_affected_customers(job: ConnectedJobContext) -> dict:
+    variables = job.variables.to_dict()
+    batch_number = str(variables.get("batchNumber") or "").strip()
+
+    demo_customers = {
+        "DEMO-001": [
+            "CUSTOMER-001",
+            "CUSTOMER-002",
+        ],
+    }
+
+    affected_customers = demo_customers.get(batch_number, [])
+
+    print(
+        f"Customer list generated: "
+        f"{len(affected_customers)} customers"
+    )
+
+    return {
+        "affectedCustomers": affected_customers,
+    }
+
+async def generate_relevant_providers(job: ConnectedJobContext) -> dict:
+    variables = job.variables.to_dict()
+    batch_number = str(variables.get("batchNumber") or "").strip()
+
+    demo_providers = {
+        "DEMO-001": [
+            "PROVIDER-001",
+        ],
+    }
+
+    relevant_providers = demo_providers.get(batch_number, [])
+
+    print(
+        f"Provider list generated: "
+        f"{len(relevant_providers)} providers"
+    )
+
+    return {
+        "relevantProviders": relevant_providers,
+    }
+    
+async def generate_affected_items(job: ConnectedJobContext) -> dict:
+    variables = job.variables.to_dict()
+    batch_number = str(variables.get("batchNumber") or "").strip()
+
+    demo_items = {
+        "DEMO-001": [
+            "ITEM-001",
+            "ITEM-002",
+        ],
+    }
+
+    affected_items = demo_items.get(batch_number, [])
+
+    print(
+        f"Item list generated: "
+        f"{len(affected_items)} items"
+    )
+
+    return {
+        "affectedItems": affected_items,
+    }
+    
+async def send_registration_confirmation(
+    job: ConnectedJobContext,
+) -> dict:
+    variables = job.variables.to_dict()
+    report_id = variables.get("reportId")
+    reference_number = variables.get("referenceNumber")
+
+    if not report_id or not reference_number:
+        raise ValueError("Missing reportId or referenceNumber.")
+
+    confirmation = {
+        "reportId": report_id,
+        "referenceNumber": reference_number,
+        "productName": variables.get("productName"),
+        "registrationStatus": "REGISTERED",
+    }
+
+    await job.client.publish_message(
+        data=MessagePublicationRequest(
+            name="incident-registration-confirmed",
+            correlation_key=report_id,
+            message_id=f"confirmation-{job.element_instance_key}",
+            time_to_live=3_600_000,
+            variables=MessagePublicationRequestVariables.from_dict(
+                confirmation
+            ),
+        )
+    )
+
+    print(f"Registration confirmation sent: {reference_number}")
+
+    return {
+        "registrationStatus": "REGISTERED",
+    }
