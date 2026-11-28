@@ -1,0 +1,63 @@
+import asyncio
+
+from camunda_orchestration_sdk import CamundaAsyncClient, WorkerConfig
+
+from workers import validate_submission, send_incident_report, create_incident_report
+
+
+async def main():
+    print("Connecting to Camunda...")
+
+    async with CamundaAsyncClient() as client:
+        await client.get_topology()
+        print("Connected to Camunda successfully.")
+
+        client.create_job_worker(
+            config=WorkerConfig(
+                job_type="incident-validate-submission",
+                worker_name="incident-validation-worker",
+                job_timeout_milliseconds=30_000,
+                max_concurrent_jobs=1,
+            ),
+            callback=validate_submission,
+            execution_strategy="async",
+        )
+
+        print("Validation worker started. Waiting for jobs...")
+
+        client.create_job_worker(
+            config=WorkerConfig(
+                job_type="incident-send-report",
+                worker_name="incident-report-sender",
+                job_timeout_milliseconds=30_000,
+                max_concurrent_jobs=1,
+            ),
+            callback=send_incident_report,
+            execution_strategy="async",
+        )
+
+        print("Report sender started. Waiting for jobs...")
+        
+        client.create_job_worker(
+            config=WorkerConfig(
+                job_type="incident-create-report",
+                worker_name="incident-report-creator",
+                job_timeout_milliseconds=30_000,
+                max_concurrent_jobs=1,
+            ),
+            callback=create_incident_report,
+            execution_strategy="async",
+        )
+
+        print("Report creator started. Waiting for jobs...")
+        
+        await client.run_workers()
+        
+
+
+
+if __name__ == "__main__":
+    try:
+        asyncio.run(main())
+    except KeyboardInterrupt:
+        print("Worker stopped.")
