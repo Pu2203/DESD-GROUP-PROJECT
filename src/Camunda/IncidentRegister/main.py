@@ -2,7 +2,7 @@ import asyncio
 
 from camunda_orchestration_sdk import CamundaAsyncClient, WorkerConfig
 
-from workers import validate_submission, send_incident_report, create_incident_report
+from workers import validate_submission, send_incident_report, create_incident_report, assign_reference_number
 
 
 async def main():
@@ -50,6 +50,19 @@ async def main():
         )
 
         print("Report creator started. Waiting for jobs...")
+        
+        client.create_job_worker(
+            config=WorkerConfig(
+                job_type = "incident-assign-reference",
+                worker_name="incident-reference-worker",
+                job_timeout_milliseconds=30_000,
+                max_concurrent_jobs=1,
+            ),
+            callback=assign_reference_number,
+            execution_strategy="async",
+        )
+        
+        print("Reference worker started. Waiting for jobs...")
         
         await client.run_workers()
         

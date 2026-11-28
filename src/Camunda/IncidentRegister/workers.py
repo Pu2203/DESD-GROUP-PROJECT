@@ -75,3 +75,18 @@ async def create_incident_report(job: ConnectedJobContext) -> dict:
         "incidentRecord": incident_record,
         "reportCreated": True,
     }
+    
+async def assign_reference_number(job: ConnectedJobContext) -> dict:
+    variables = job.variables.to_dict()
+    report_id = variables.get("reportId")
+    
+    if not report_id:
+        raise ValueError("Missing reportId.")
+    
+    reference_number = f"REF-{report_id}"
+    
+    print(f"Reference number assigned: {reference_number}")
+
+    return {
+        "referenceNumber": reference_number,
+    }
