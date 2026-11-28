@@ -11,6 +11,8 @@ from workers import (
     generate_relevant_providers,
     generate_affected_items,
     send_registration_confirmation,
+    request_incident_clarification,
+    send_corrected_information,
 )
 
 
@@ -124,6 +126,32 @@ async def main():
         )
 
         print("Confirmation worker started. Waiting for jobs...")
+        
+        client.create_job_worker(
+            config=WorkerConfig(
+                job_type="incident-request-clarification",
+                worker_name="incident-clarification-worker",
+                job_timeout_milliseconds=30_000,
+                max_concurrent_jobs=1,
+            ),
+            callback=request_incident_clarification,
+            execution_strategy="async",
+        )
+
+        print("Clarification worker started. Waiting for jobs...")
+        
+        client.create_job_worker(
+            config=WorkerConfig(
+                job_type="incident-send-correction",
+                worker_name="incident-correction-worker",
+                job_timeout_milliseconds=30_000,
+                max_concurrent_jobs=1,
+            ),
+            callback=send_corrected_information,
+            execution_strategy="async",
+        )
+
+        print("Correction worker started. Waiting for jobs...")
         
         await client.run_workers()
         

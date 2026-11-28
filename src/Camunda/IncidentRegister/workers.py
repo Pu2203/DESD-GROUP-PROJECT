@@ -190,3 +190,69 @@ async def send_registration_confirmation(
     return {
         "registrationStatus": "REGISTERED",
     }
+    
+async def request_incident_clarification(
+    job: ConnectedJobContext,
+) -> dict:
+    variables = job.variables.to_dict()
+    report_id = variables.get("reportId")
+    clarification_reason = variables.get("clarificationReason")
+
+    if not report_id:
+        raise ValueError("Missing reportId.")
+
+    if not clarification_reason:
+        raise ValueError("Missing clarificationReason.")
+
+    message_variables = {
+        "reportId": report_id,
+        "clarificationReason": clarification_reason,
+    }
+
+    await job.client.publish_message(
+        data=MessagePublicationRequest(
+            name="incident-clarification-required",
+            correlation_key=report_id,
+            message_id=f"clarification-{job.element_instance_key}",
+            time_to_live=3_600_000,
+            variables=MessagePublicationRequestVariables.from_dict(
+                message_variables
+            ),
+        )
+    )
+
+    print(f"Clarification requested: {report_id}")
+
+    return {}
+
+async def send_corrected_information(
+    job: ConnectedJobContext,
+) -> dict:
+    variables = job.variables.to_dict()
+    report_id = variables.get("reportId")
+
+    if not report_id:
+        raise ValueError("Missing reportId.")
+
+    message_variables = {
+        **variables,
+        "reportId": report_id,
+        "reviewDecision": None,
+        "reportClear": False,
+    }
+
+    await job.client.publish_message(
+        data=MessagePublicationRequest(
+            name="incident-correction-submitted",
+            correlation_key=report_id,
+            message_id=f"correction-{job.element_instance_key}",
+            time_to_live=3_600_000,
+            variables=MessagePublicationRequestVariables.from_dict(
+                message_variables
+            ),
+        )
+    )
+
+    print(f"Corrected information sent: {report_id}")
+
+    return {}
