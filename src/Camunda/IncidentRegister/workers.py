@@ -2,6 +2,9 @@ from camunda_orchestration_sdk import ConnectedJobContext
 
 from camunda_orchestration_sdk.models.message_publication_request import MessagePublicationRequest
 from camunda_orchestration_sdk.models.message_publication_request_variables import MessagePublicationRequestVariables
+from camunda_orchestration_sdk import JobError
+from camunda_orchestration_sdk.models.set_variable_request import SetVariableRequest
+from camunda_orchestration_sdk.models.set_variable_request_variables import SetVariableRequestVariables
 
 
 async def validate_submission(job: ConnectedJobContext) -> dict:
@@ -93,6 +96,13 @@ async def assign_reference_number(job: ConnectedJobContext) -> dict:
     
 async def generate_affected_customers(job: ConnectedJobContext) -> dict:
     variables = job.variables.to_dict()
+    
+    if variables.get("simulateListFailure") is True:
+        await raise_list_generation_error(
+            job,
+            "Simulated failure while searching for affected customers.",
+        )
+        
     batch_number = str(variables.get("batchNumber") or "").strip()
 
     demo_customers = {
@@ -187,9 +197,25 @@ async def send_registration_confirmation(
 
     print(f"Registration confirmation sent: {reference_number}")
 
-    return {
+    result = {
         "registrationStatus": "REGISTERED",
+        "listGenerationError": "",
     }
+
+    if variables.get("resolutionAction") == "manual":
+        result.update({
+            "affectedCustomers": parse_manual_ids(
+                variables.get("manualCustomerIds")
+            ),
+            "relevantProviders": parse_manual_ids(
+                variables.get("manualProviderIds")
+            ),
+            "affectedItems": parse_manual_ids(
+                variables.get("manualItemIds")
+            ),
+        })
+
+    return result
     
 async def request_incident_clarification(
     job: ConnectedJobContext,
@@ -295,3 +321,41 @@ async def notify_reporter_of_closure(
         "closureReason": closure_reason,
         "registrationStatus": "CLOSED",
     }
+    
+async def raise_list_generation_error(
+    job: ConnectedJobContext,
+    message: str,
+) -> None:
+    error_variables = {
+        "listGenerationError": message,
+        "resolutionAction": None,
+        "resolutionNotes": "",
+        "simulateListFailure": False,
+    }
+
+    await job.client.create_element_instance_variables(
+        str(job.process_instance_key),
+        data=SetVariableRequest(
+            variables=SetVariableRequestVariables.from_dict(
+                error_variables
+            ),
+            local=True,
+        ),
+    )
+
+    raise JobError(
+        error_code="LIST_GENERATION_FAILED",
+        message=message,
+    )
+    
+def parse_manual_ids(value: str | None) -> list[str]:
+    if not value:
+        return []
+
+    identifiers = [
+        line.strip()
+        for line in value.splitlines()
+        if line.strip()
+    ]
+
+    return list(dict.fromkeys(identifiers))
