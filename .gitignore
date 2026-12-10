@@ -158,6 +158,7 @@ venv/
 ENV/
 env.bak/
 venv.bak/
+DESD-22-IncidentRegistration-env.sh
 
 # Spyder project settings
 .spyderproject
