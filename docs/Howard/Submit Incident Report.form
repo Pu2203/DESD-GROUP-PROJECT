@@ -3,68 +3,19 @@
   "executionPlatformVersion": "8.10.0",
   "exporter": {
     "name": "Camunda Web Modeler",
-    "version": "ffa1f04"
+    "version": "8e29e09"
   },
   "schemaVersion": 19,
   "id": "submit-incident-report-0wc9p8g",
   "components": [
     {
-      "label": "General Information",
-      "components": [
-        {
-          "label": "Full name",
-          "type": "textfield",
-          "layout": {
-            "row": "Row_1mpszqm",
-            "columns": 8
-          },
-          "id": "Field_17vs5m6",
-          "key": "reporterName",
-          "readonly": false,
-          "validate": {
-            "minLength": "1",
-            "maxLength": "65",
-            "required": true
-          }
-        },
-        {
-          "label": "Email",
-          "type": "textfield",
-          "layout": {
-            "row": "Row_1mpszqm",
-            "columns": 8
-          },
-          "id": "Field_1s83gsl",
-          "key": "reporterEmail",
-          "validate": {
-            "required": true,
-            "validationType": "email"
-          }
-        },
-        {
-          "label": "Phone Number",
-          "type": "textfield",
-          "layout": {
-            "row": "Row_1jbio8q",
-            "columns": null
-          },
-          "id": "Field_1jxaxb7",
-          "key": "reporterPhone",
-          "validate": {
-            "required": true,
-            "validationType": "phone"
-          }
-        }
-      ],
-      "showOutline": true,
-      "type": "group",
+      "text": "**Get medical help first**\n\nCall **999** immediately if you suspect a severe allergic reaction (anaphylaxis) or there is a life-threatening emergency.\n\nFor other urgent medical concerns in England, call **NHS 111**.",
+      "type": "text",
       "layout": {
-        "row": "Row_06dyils",
-        "columns": 16
+        "row": "Row_0ymbmeg",
+        "columns": null
       },
-      "id": "Field_1ccvlq4",
-      "verticalAlignment": "start",
-      "properties": { }
+      "id": "Field_0x6j7sc"
     },
     {
       "label": "Incident Report",
@@ -300,6 +251,64 @@
       "id": "Field_0j2d6c9"
     },
     {
+      "label": "General Information",
+      "components": [
+        {
+          "label": "Full name",
+          "type": "textfield",
+          "layout": {
+            "row": "Row_1mpszqm",
+            "columns": 8
+          },
+          "id": "Field_17vs5m6",
+          "key": "reporterName",
+          "readonly": false,
+          "validate": {
+            "minLength": "1",
+            "maxLength": "65",
+            "required": true
+          }
+        },
+        {
+          "label": "Email",
+          "type": "textfield",
+          "layout": {
+            "row": "Row_1mpszqm",
+            "columns": 8
+          },
+          "id": "Field_1s83gsl",
+          "key": "reporterEmail",
+          "validate": {
+            "required": true,
+            "validationType": "email"
+          }
+        },
+        {
+          "label": "Phone Number",
+          "type": "textfield",
+          "layout": {
+            "row": "Row_1jbio8q",
+            "columns": null
+          },
+          "id": "Field_1jxaxb7",
+          "key": "reporterPhone",
+          "validate": {
+            "required": true,
+            "validationType": "phone"
+          }
+        }
+      ],
+      "showOutline": true,
+      "type": "group",
+      "layout": {
+        "row": "Row_17y8txm",
+        "columns": 16
+      },
+      "id": "Field_1ccvlq4",
+      "verticalAlignment": "start",
+      "properties": { }
+    },
+    {
       "label": "Photo or Supporting Evidence",
       "type": "filepicker",
       "layout": {
@@ -309,8 +318,19 @@
       "id": "Field_10636lp",
       "key": "supportingEvidence",
       "validate": {
-        "required": true
+        "required": false
       }
+    },
+    {
+      "label": "I agree to share my contact and product details with [Bristol Food Network]",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_0mkj4gp",
+        "columns": null
+      },
+      "id": "Field_1y3ml7f",
+      "key": "manufacturerSharingConsent",
+      "description": "If you tick this box, we may share your name, email address, product name, batch number and a summary limited to the issue with the product so [Bristol Food Network] can investigate. You can submit your report with this box unticked. You can withdraw your consent at any time by contacting [privacy contact]."
     },
     {
       "label": "Submit",
