@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Web Modeler" exporterVersion="19abde7" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Web Modeler" exporterVersion="31908a5" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
   <bpmn:collaboration id="Collaboration_0nm15wx">
     <bpmn:participant id="Participant_0w0cqgm" processRef="Process_0mp0gai" />
     <bpmn:participant id="Participant_0kprqgt" name="POOL 1: CUSTOMERS (External Stakeholder)&#10;Report Problems &#38; Receive Notifications" />
@@ -60,15 +60,15 @@
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0fwmakg</bpmn:incoming>
     </bpmn:userTask>
-    <bpmn:sendTask id="Activity_17ypyan" name="Supplier Responds with label details">
-      <bpmn:incoming>Flow_0mpyc1j</bpmn:incoming>
-    </bpmn:sendTask>
     <bpmn:startEvent id="Event_153xt9v" name="Suppliers Receive issues">
       <bpmn:outgoing>Flow_0mpyc1j</bpmn:outgoing>
       <bpmn:messageEventDefinition id="MessageEventDefinition_1flpdgb" />
     </bpmn:startEvent>
     <bpmn:sequenceFlow id="Flow_0fwmakg" sourceRef="Event_0cxbfxw" targetRef="Activity_1ojg17r" />
     <bpmn:sequenceFlow id="Flow_0mpyc1j" sourceRef="Event_153xt9v" targetRef="Activity_17ypyan" />
+    <bpmn:sendTask id="Activity_17ypyan" name="Supplier Responds with label details">
+      <bpmn:incoming>Flow_0mpyc1j</bpmn:incoming>
+    </bpmn:sendTask>
   </bpmn:process>
   <bpmn:process id="Process_0js4u7t" isExecutable="false">
     <bpmn:receiveTask id="Activity_05dgphb" name="Receive statutory or hazard allert" />
@@ -380,14 +380,14 @@
       <bpmndi:BPMNShape id="Activity_1o1r3ux_di" bpmnElement="Activity_1ojg17r" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
         <dc:Bounds x="-250" y="250" width="100" height="80" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_12ht0iq_di" bpmnElement="Activity_17ypyan" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
-        <dc:Bounds x="270" y="250" width="100" height="80" />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_0pylxf8_di" bpmnElement="Event_153xt9v" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
         <dc:Bounds x="242" y="182" width="36" height="36" />
         <bpmndi:BPMNLabel>
           <dc:Bounds x="143" y="186" width="89" height="27" />
         </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_12ht0iq_di" bpmnElement="Activity_17ypyan" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="270" y="270" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_0fwmakg_di" bpmnElement="Flow_0fwmakg">
         <di:waypoint x="-282" y="290" />
@@ -395,8 +395,9 @@
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_0mpyc1j_di" bpmnElement="Flow_0mpyc1j">
         <di:waypoint x="260" y="218" />
-        <di:waypoint x="260" y="290" />
-        <di:waypoint x="270" y="290" />
+        <di:waypoint x="260" y="244" />
+        <di:waypoint x="320" y="244" />
+        <di:waypoint x="320" y="270" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="Participant_1b4tmu6_di" bpmnElement="Participant_1b4tmu6" isHorizontal="true" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
         <dc:Bounds x="-650" y="170" width="300" height="250" />
@@ -646,16 +647,16 @@
         <dc:Bounds x="2110" y="98" width="1770" height="393" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_0xs3kfm_di" bpmnElement="Lane_0xs3kfm" isHorizontal="true">
-        <dc:Bounds x="2140" y="371" width="1740" height="120" />
+      <bpmndi:BPMNShape id="Lane_11r7dom_di" bpmnElement="Lane_11r7dom" isHorizontal="true">
+        <dc:Bounds x="2140" y="223" width="1740" height="148" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_1bhmxfn_di" bpmnElement="Lane_1bhmxfn" isHorizontal="true">
         <dc:Bounds x="2140" y="98" width="1740" height="125" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_11r7dom_di" bpmnElement="Lane_11r7dom" isHorizontal="true">
-        <dc:Bounds x="2140" y="223" width="1740" height="148" />
+      <bpmndi:BPMNShape id="Lane_0xs3kfm_di" bpmnElement="Lane_0xs3kfm" isHorizontal="true">
+        <dc:Bounds x="2140" y="371" width="1740" height="120" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_0qc9dy1_di" bpmnElement="Event_16cxwck">
@@ -852,7 +853,7 @@
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1lwjk67_di" bpmnElement="Flow_1lwjk67">
-        <di:waypoint x="320" y="250" />
+        <di:waypoint x="320" y="270" />
         <di:waypoint x="320" y="-470" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1day5ie_di" bpmnElement="Flow_1day5ie">
