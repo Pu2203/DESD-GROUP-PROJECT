@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Web Modeler" exporterVersion="ea0e7cd" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.9.0">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Web Modeler" exporterVersion="31908a5" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.9.0">
   <bpmn:message id="Message_1ackc7p" name="safety-notification-confirmed">
     <bpmn:extensionElements>
       <zeebe:subscription correlationKey="=&#34;safety-notification&#34;" />
@@ -11,6 +11,10 @@
     <bpmn:messageFlow id="Flow_1mo0oij" sourceRef="Activity_1ltvb4s" targetRef="Activity_0rqsezr" />
     <bpmn:messageFlow id="Flow_19li9uv" sourceRef="Activity_1cf0k2m" targetRef="Activity_01snyw8" />
     <bpmn:messageFlow id="Flow_0altmf1" sourceRef="Activity_0mdq1nw" targetRef="Event_0altcu1" />
+    <bpmn:textAnnotation id="TextAnnotation_0ambg22">
+      <bpmn:text>test</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_11urhcq" associationDirection="None" sourceRef="Activity_0dcw4wq" targetRef="TextAnnotation_0ambg22" />
   </bpmn:collaboration>
   <bpmn:process id="Process_1onvyn7" name="Safety notification process" isExecutable="true">
     <bpmn:laneSet id="LaneSet_1mr2pmj">
@@ -447,14 +451,14 @@
       <bpmndi:BPMNShape id="Activity_0follow1_di" bpmnElement="Activity_0follow1">
         <dc:Bounds x="1480" y="860" width="100" height="80" />
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0disreg1_di" bpmnElement="Activity_0disreg1">
+        <dc:Bounds x="1345" y="1000" width="100" height="80" />
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_1efjdub_di" bpmnElement="Event_1efjdub">
         <dc:Bounds x="1615" y="882" width="36" height="36" />
         <bpmndi:BPMNLabel>
           <dc:Bounds x="1597" y="925" width="72" height="40" />
         </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_0disreg1_di" bpmnElement="Activity_0disreg1">
-        <dc:Bounds x="1345" y="1000" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_0notaff1_di" bpmnElement="Event_0notaff1">
         <dc:Bounds x="1480" y="1022" width="36" height="36" />
@@ -513,6 +517,10 @@
         <di:waypoint x="1445" y="1040" />
         <di:waypoint x="1480" y="1040" />
       </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_11urhcq_di" bpmnElement="Association_11urhcq">
+        <di:waypoint x="956" y="270" />
+        <di:waypoint x="1002" y="220" />
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1mo0oij_di" bpmnElement="Flow_1mo0oij">
         <di:waypoint x="785" y="190" />
         <di:waypoint x="785" y="860" />
@@ -525,6 +533,10 @@
         <di:waypoint x="1060" y="310" />
         <di:waypoint x="1060" y="802" />
       </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="TextAnnotation_0ambg22_di" bpmnElement="TextAnnotation_0ambg22">
+        <dc:Bounds x="970" y="180" width="102" height="40" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
 </bpmn:definitions>

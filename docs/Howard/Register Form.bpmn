@@ -120,7 +120,6 @@
       <bpmn:incoming>Flow_120590k</bpmn:incoming>
       <bpmn:outgoing>Flow_1oymaxl</bpmn:outgoing>
     </bpmn:scriptTask>
-    <bpmn:startEvent id="Event_0eldqwb" name="abc" />
   </bpmn:process>
   <bpmn:process id="Process_pnveoij" isExecutable="true">
     <bpmn:laneSet id="LaneSet_1lw1lip">
@@ -439,12 +438,6 @@ If the search fails, raise a technical error.</bpmn:text>
       <bpmndi:BPMNShape id="Activity_0afrcrs_di" bpmnElement="Activity_08lmjnu">
         <dc:Bounds x="320" y="230" width="100" height="80" />
         <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Event_0eldqwb_di" bpmnElement="Event_0eldqwb">
-        <dc:Bounds x="192" y="72" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="201" y="115" width="18" height="14" />
-        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_170mtsc_di" bpmnElement="Event_140ohuh">
         <dc:Bounds x="782" y="-48" width="36" height="36" />
